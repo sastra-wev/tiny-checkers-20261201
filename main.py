@@ -87,7 +87,7 @@ def sr(bm,bk,wm,wk,s,q,d,a,be):
    a=sc
    if a>=be:break
  if d>0:
-  if len(TT)>25e4:TT.clear()
+  if len(TT)>40e4:TT.clear()
   TT[key]=(d,bst,1 if bst>=be else 2 if bst<=a0 else 0,bmv)
  return bst
 def pick(bm,bk,wm,wk,s,q,L):
