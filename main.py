@@ -5,7 +5,7 @@ VM=[];VK=[]
 for x in range(32):
  r,f=RF[x]
  VM.append(100+(0,0,3,6,10,15,22,0)[r]+4*(5>=r>=2 and 5>=f>=2)-2*(f%7==0)+5*(r==0))
- VK.append(300+(min(r,7-r)+min(f,7-f))*3-6)
+ VK.append(200+(min(r,7-r)+min(f,7-f))*3-6)
  for d in range(4):
   a,b=r+(1,-1)[d>>1],f+(-1,1)[d&1]
   if 0<=a<8 and 0<=b<8:
@@ -56,7 +56,7 @@ def ev(bm,bk,wm,wk,s):
  for x,tb,sg,mr in ((bm,VM,1,0),(bk,VK,1,0),(wm,VM,-1,1),(wk,VK,-1,1)):
   for i in bits(x):t+=sg*tb[31-i if mr else i]
  mb,mw,kb,kw=bm.bit_count(),wm.bit_count(),bk.bit_count(),wk.bit_count()
- mt=100*(mb-mw)+300*(kb-kw)
+ mt=100*(mb-mw)+200*(kb-kw)
  t+=mt*(24-mb-mw-kb-kw)//48
  return t if s==0 else -t
 TT={};ND=[0];CU=[0];NB=[0]
